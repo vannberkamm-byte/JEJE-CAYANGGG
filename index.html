@@ -1,1 +1,223 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background:#fff0f4;
+  color:#87465e;
+  font-family:'Poppins',sans-serif;
+  text-align:center;
+}
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:25px;
+  background:linear-gradient(135deg,#fff0f4,#ffd6e2,#ffe9ef);
+}
+
+.small {
+  letter-spacing:5px;
+  font-size:11px;
+  margin-bottom:25px;
+  color:#bb718a;
+}
+
+h1 {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(40px,9vw,75px);
+  font-weight:normal;
+  color:#a94e70;
+}
+
+.heart {
+  font-size:45px;
+  margin:25px;
+  animation:beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform:scale(1.25); }
+}
+
+p {
+  line-height:2;
+  font-size:14px;
+}
+
+.subtitle {
+  max-width:450px;
+}
+
+button {
+  background:#c76d8e;
+  color:white;
+  border:none;
+  padding:14px 28px;
+  border-radius:30px;
+  cursor:pointer;
+  margin-top:25px;
+  font-family:inherit;
+}
+
+button:hover { background:#a94e70; }
+
+section { padding:80px 20px; }
+
+h2 {
+  font-family:'DM Serif Display',serif;
+  font-size:38px;
+  color:#a94e70;
+  margin-bottom:25px;
+}
+
+.letter {
+  max-width:600px;
+  margin:auto;
+  padding:30px;
+  background:#fffafd;
+  border-radius:20px;
+  box-shadow:0 10px 35px #d99aaf33;
+  text-align:left;
+}
+
+.letter p { margin-bottom:15px; }
+
+.surprise { background:#ffe1e9; }
+
+.hidden { display:none; }
+
+footer {
+  padding:30px;
+  font-size:12px;
+}
+
+.floating {
+  position:fixed;
+  bottom:-30px;
+  color:#e58eaa;
+  animation:up 6s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes up {
+  to {
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <div class="small">A LITTLE WEBSITE MADE WITH LOVE</div>
+
+  <h1>For the girl<br>who makes my<br>world brighter.</h1>
+
+  <div class="heart">♡</div>
+
+  <p class="subtitle">
+    In a world full of people, somehow my favorite
+    person is still you. This little corner of the
+    internet is made especially for you.
+  </p>
+
+  <button onclick="document.getElementById('letter').scrollIntoView()">
+    Open My Letter ♡
+  </button>
+</div>
+
+<section id="letter">
+  <div class="small">A LETTER FOR YOU</div>
+  <h2>Dear Someone Special,</h2>
+
+  <div class="letter">
+    <p>Hello, my favorite person. ♡</p>
+
+    <p>
+      I don't know how to put every feeling into words,
+      but I hope this little website can show you
+      how special you are to me.
+    </p>
+
+    <p>
+      Thank you for being part of my days, for every
+      little conversation, every laugh, and every
+      beautiful memory we create together.
+    </p>
+
+    <p>
+      I hope you always find reasons to smile.
+      Never forget that you deserve happiness,
+      kindness, and all the beautiful things in life.
+    </p>
+
+    <p>With love, ♡<br><strong>Your Favorite Person.</strong></p>
+  </div>
+</section>
+
+<section class="surprise">
+  <div class="small">ONE MORE THING</div>
+  <h2>A Little Surprise ♡</h2>
+
+  <p>
+    You make ordinary days feel extraordinary.
+    I hope you never forget how wonderful you are.
+  </p>
+
+  <button onclick="showSurprise()">
+    Click for a Surprise 💗
+  </button>
+
+  <h2 id="surpriseText" class="hidden">
+    You are my favorite notification. ♡
+  </h2>
+</section>
+
+<footer>
+  Made with ♡, just for you.
+  <br>© 2026 — A little piece of my heart.
+</footer>
+
+<script>
+function showSurprise() {
+  document.getElementById('surpriseText')
+    .classList.remove('hidden');
+
+  for(let i=0;i<15;i++) {
+    setTimeout(createHeart,i*120);
+  }
+}
+
+function createHeart() {
+  const heart=document.createElement('div');
+  heart.className='floating';
+  heart.innerHTML='♡';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.fontSize=(15+Math.random()*25)+'px';
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,1200);
+</script>
+
+</body>
+</html>
+
